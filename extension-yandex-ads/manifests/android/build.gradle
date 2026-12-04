@@ -5,25 +5,56 @@ android {
     }
 }
 
- repositories {
- 	google()
- 	mavenCentral()
+repositories {
+    google()
+    mavenCentral()
+    // Yandex Mobile Ads SDK 8.7.0+ is no longer published to Maven Central
+    maven { url "https://ads.maven.yandex.net/" }
     maven { url "https://android-sdk.is.com/" }
     maven { url "https://artifact.bytedance.com/repository/pangle" }
-    maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea"}
-    maven { url "https://sdk.tapjoy.com/"}
-    maven { url 'https://cboost.jfrog.io/artifactory/chartboost-ads/' }
+    maven { url "https://dl-maven-android.mintegral.com/repository/mbridge_android_sdk_oversea" }
+    maven { url "https://sdk.tapjoy.com/" }
+    maven { url "https://cboost.jfrog.io/artifactory/chartboost-ads/" }
+    maven { url "https://artifactory.bidmachine.io/bidmachine" }
     maven { url "https://jcenter.bintray.com" }
 }
 
 dependencies {
-    implementation 'com.yandex.android:mobileads:8.3.0'
-    implementation 'com.yandex.ads.mediation:mobileads-google:25.2.0.2'
-    implementation 'com.yandex.ads.mediation:mobileads-unityads:4.17.0.3'
-    implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.3.0'
-    implementation 'com.yandex.ads.mediation:mobileads-ironsource:9.2.0.3'
-    implementation 'com.yandex.ads.mediation:mobileads-mintegral:17.0.41.3'
-    implementation 'com.yandex.ads.mediation:mobileads-bigoads:5.7.0.3'
-    implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.0.3'
-    implementation 'com.yandex.ads.mediation:mobileads-mytarget:5.45.3.4'
+    implementation 'com.yandex.android:mobileads:8.7.0'
+
+    implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.4.0'
+    implementation 'com.yandex.ads.mediation:mobileads-bigoads:6.2.0.0'
+    implementation 'com.yandex.ads.mediation:mobileads-chartboost:9.14.1.0'
+    implementation 'com.yandex.ads.mediation:mobileads-digitalturbine:8.4.7.2'
+    implementation 'com.yandex.ads.mediation:mobileads-google-nextgen:1.6.0.0'
+    implementation 'com.yandex.ads.mediation:mobileads-inmobi:11.4.1.2'
+    implementation 'com.yandex.ads.mediation:mobileads-mintegral:17.1.81.2'
+    implementation 'com.yandex.ads.mediation:mobileads-mytarget:5.51.2.3'
+    implementation 'com.yandex.ads.mediation:mobileads-pangle:8.3.0.4.0'
+    implementation 'com.yandex.ads.mediation:mobileads-unityads:4.20.0.2'
+    implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.9.0'
+
+    // Extras (IronSource LevelPlay): networks connected directly above are excluded
+    implementation('com.yandex.ads.mediation:mobileads-extras:8.7.0.0') {
+        exclude group: 'com.applovin', module: 'applovin-sdk'
+        exclude group: 'com.unity3d.ads-mediation', module: 'applovin-adapter'
+        exclude group: 'com.bigossp', module: 'bigo-ads'
+        exclude group: 'com.unity3d.ads-mediation', module: 'bigo-adapter'
+        exclude group: 'com.facebook.android', module: 'audience-network-sdk'
+        exclude group: 'com.unity3d.ads-mediation', module: 'facebook-adapter'
+        exclude group: 'com.unity3d.ads-mediation', module: 'fyber-adapter'
+        exclude group: 'com.fyber', module: 'marketplace-sdk'
+        exclude group: 'com.inmobi.monetization', module: 'inmobi-ads-kotlin'
+        exclude group: 'com.unity3d.ads-mediation', module: 'inmobi-adapter'
+        exclude group: 'com.unity3d.ads-mediation', module: 'mintegral-adapter'
+        exclude group: 'com.mbridge.msdk.oversea', module: 'mbridge_android_sdk'
+        exclude group: 'com.my.target', module: 'mytarget-sdk'
+        exclude group: 'com.unity3d.ads-mediation', module: 'mytarget-adapter'
+        exclude group: 'com.pangle.global', module: 'pag-sdk'
+        exclude group: 'com.unity3d.ads-mediation', module: 'pangle-adapter'
+        exclude group: 'com.vungle', module: 'vungle-ads'
+        exclude group: 'com.unity3d.ads-mediation', module: 'vungle-adapter'
+        exclude group: 'com.chartboost', module: 'chartboost-sdk'
+        exclude group: 'com.unity3d.ads-mediation', module: 'chartboost-adapter'
+    }
 }
