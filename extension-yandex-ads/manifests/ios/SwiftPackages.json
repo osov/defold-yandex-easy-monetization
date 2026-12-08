@@ -1,0 +1,16 @@
+{
+  "platform": "ios",
+  "minVersion": "15.0",
+  "packages": [
+    {
+      "url": "https://github.com/yandexmobile/yandex-ads-sdk-ios",
+      "version": "8.8.0",
+      "products": ["YandexMobileAds"]
+    },
+    {
+      "url": "https://github.com/osov/defold-yandex-easy-monetization",
+      "revision": "255a368782b4c53eba1200beedee3b24342536cb",
+      "products": ["YandexAdsDefold"]
+    }
+  ]
+}

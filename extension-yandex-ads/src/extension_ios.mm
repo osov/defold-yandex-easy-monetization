@@ -5,7 +5,10 @@
 
 using namespace dmYandexAds;
 
-#import <YandexMobileAds/YandexMobileAds.h>
+// YandexMobileAds 8 is a Swift framework: its API is in the generated Swift header, which
+// uses UIKit types
+#import <UIKit/UIKit.h>
+#import <YandexMobileAds/YandexMobileAds-Swift.h>
 
 namespace dmYandexAds {
 	void SendSimpleMessage(MessageId type, MessageEvent event) {

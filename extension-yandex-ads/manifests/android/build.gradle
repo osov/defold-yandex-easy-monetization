@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.yandex.android:mobileads:8.7.0'
+    implementation 'com.yandex.android:mobileads:8.7.1'
 
     implementation 'com.yandex.ads.mediation:mobileads-applovin:13.6.4.0'
     implementation 'com.yandex.ads.mediation:mobileads-bigoads:6.2.0.0'
@@ -35,7 +35,7 @@ dependencies {
     implementation 'com.yandex.ads.mediation:mobileads-vungle:7.7.9.0'
 
     // Extras (IronSource LevelPlay): networks connected directly above are excluded
-    implementation('com.yandex.ads.mediation:mobileads-extras:8.7.0.0') {
+    implementation('com.yandex.ads.mediation:mobileads-extras:8.7.1.0') {
         exclude group: 'com.applovin', module: 'applovin-sdk'
         exclude group: 'com.unity3d.ads-mediation', module: 'applovin-adapter'
         exclude group: 'com.bigossp', module: 'bigo-ads'

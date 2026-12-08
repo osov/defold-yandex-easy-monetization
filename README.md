@@ -17,6 +17,25 @@ Please, read [Android API docs](https://yandex.ru/support2/mobile-ads/en/dev/and
 
 This repository also acts as a sample app. See `main/main.gui_script`.
 
+## iOS: Swift Package Manager
+
+Yandex stops publishing the iOS SDK to CocoaPods after December 31, 2026, so on iOS the extension gets the SDK and the mediation adapters with [Swift Package Manager](https://defold.com/manuals/extensions-spm) (`extension-yandex-ads/manifests/ios/SwiftPackages.json`) instead of a `Podfile`. The minimum iOS version is 15.0.
+
+iOS builds need Defold 1.14.1 or later (tested with 1.14.1): the `YandexMobileAds` package contains asset catalogs, which the build server can only build with Xcode 27, and older Defold versions build iOS with Xcode 26.
+
+The official `yandex-ads-sdk-mediation-ios` package declares every network Yandex supports, which is more binary targets than the Defold build server accepts (64). The `Package.swift` at the root of this repository declares only the adapters the extension uses, and `SwiftPackages.json` refers to it by commit.
+
+If another extension in your project brings one of the same SDKs (for example Google Mobile Ads) with CocoaPods, the engine fails to link with duplicate symbols: both extensions must use Swift Package Manager, with compatible versions.
+
+### Updating the iOS SDK
+
+1. Run `python3 spm/generate.py X.Y.Z` with the new `YandexMobileAds` version. It regenerates `Package.swift` from the official mediation manifest of that version.
+2. Commit and push `Package.swift`.
+3. In `SwiftPackages.json`, set the `version` of `yandex-ads-sdk-ios` to `X.Y.Z` and the `revision` of this repository to the commit of step 2.
+4. Delete `extension-yandex-ads/manifests/ios/Package.resolved`, build for iOS once, and copy the new `build/arm64-ios/Package.resolved` there. It locks the versions of all the packages and makes the build faster.
+
+The commit of step 2 must stay reachable: merge it without squashing.
+
 # Lua API
 
 ## Methods
