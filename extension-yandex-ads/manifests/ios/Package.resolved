@@ -46,20 +46,11 @@
       }
     },
     {
-      "identity" : "chartboost-monetization-ios-sdk",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ChartBoost/chartboost-monetization-ios-sdk",
-      "state" : {
-        "revision" : "d2a881de21d2ab31256709fb39732ae1713e0942",
-        "version" : "9.14.2"
-      }
-    },
-    {
       "identity" : "defold-yandex-easy-monetization",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/osov/defold-yandex-easy-monetization",
       "state" : {
-        "revision" : "255a368782b4c53eba1200beedee3b24342536cb"
+        "revision" : "5565e19eb1cde4921fea4d25225a86cc3fbcfc76"
       }
     },
     {
@@ -292,8 +283,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-protobuf",
       "state" : {
-        "revision" : "e4042831ebb4b6774a88d8c7fa75df6e1b25cd1b",
-        "version" : "1.42.1"
+        "revision" : "0c8bd809d31c7322762454fbc2395ce25d1e661f",
+        "version" : "1.43.0"
       }
     },
     {
@@ -301,8 +292,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ironsource-mobile/Unity-Ad-Quality-Swift-Package",
       "state" : {
-        "revision" : "0300efe4c5d633f0496a4dd772e9cdbb0130847c",
-        "version" : "9.12.1"
+        "revision" : "b363dbe997dcf9e6dec7d50de5809998951e73d9",
+        "version" : "9.13.0"
       }
     },
     {
