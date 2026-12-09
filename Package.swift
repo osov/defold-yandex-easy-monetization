@@ -15,7 +15,6 @@ let package = Package(
         .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package", .upToNextMinor(from: "13.7.0")),
         .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-ios", .upToNextMinor(from: "8.8.0")),
         .package(url: "https://github.com/bigo-ads/BigoADS-Swift-Package", .upToNextMinor(from: "6.1.0")),
-        .package(url: "https://github.com/ChartBoost/chartboost-monetization-ios-sdk", .upToNextMinor(from: "9.14.2")),
         .package(url: "https://github.com/inner-active/DTExchangeSDK-iOS-SPM", .upToNextMinor(from: "8.5.1")),
         .package(url: "https://github.com/googleads/swift-package-manager-google-mobile-ads", .upToNextMinor(from: "13.12.0")),
         .package(url: "https://github.com/InMobi/InMobiSDK-Swift-Package", .upToNextMinor(from: "11.5.0")),
@@ -47,8 +46,6 @@ let package = Package(
                 .target(name: "AppLovinYandexMobileAdsAdapters"),
                 .product(name: "BigoADS", package: "BigoADS-Swift-Package"),
                 .target(name: "BigoADSYandexMobileAdsAdapters"),
-                .product(name: "ChartboostSDK", package: "chartboost-monetization-ios-sdk"),
-                .target(name: "ChartboostYandexMobileAdsAdapters"),
                 .product(name: "DTExchangeSDK", package: "DTExchangeSDK-iOS-SPM"),
                 .target(name: "DigitalTurbineYandexMobileAdsAdapters"),
                 .product(name: "GoogleMobileAds", package: "swift-package-manager-google-mobile-ads"),
@@ -91,11 +88,6 @@ let package = Package(
             name: "BigoADSYandexMobileAdsAdapters",
             url: "https://ads-mobile-sdk.s3.yandex.net/Yandex/BigoADSYandexMobileAdsAdapters/6.1.0.2/spm/21586dac-2f64-457f-b24e-373a4dbf47f8.zip",
             checksum: "c8a1afbef82c841d0e9e802f16917ae9a407d59624b7f2ae129481a9190bf232"
-        ),
-        .binaryTarget(
-            name: "ChartboostYandexMobileAdsAdapters",
-            url: "https://ads-mobile-sdk.s3.yandex.net/Yandex/ChartboostYandexMobileAdsAdapters/9.14.2.2/spm/3a683d59-b539-449c-9314-b6604265cd11.zip",
-            checksum: "1675895112f1b3ada775183e8472f670b8609dc8f3d5b63c37cb56c98d9983b7"
         ),
         .binaryTarget(
             name: "DigitalTurbineYandexMobileAdsAdapters",

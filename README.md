@@ -25,6 +25,8 @@ iOS builds need Defold 1.14.1 or later (tested with 1.14.1): the `YandexMobileAd
 
 The official `yandex-ads-sdk-mediation-ios` package declares every network Yandex supports, which is more binary targets than the Defold build server accepts (64). The `Package.swift` at the root of this repository declares only the adapters the extension uses, and `SwiftPackages.json` refers to it by commit.
 
+The Chartboost adapter is not included on iOS: with SDK 8.8.0, Chartboost and DigitalTurbine in the same application crash it at startup in Swift Concurrency (`swift_task_dealloc`), as soon as the SDK receives its configuration. DigitalTurbine stays, since `YandexMobileAdsMediationExtras` brings its SDK anyway (through the LevelPlay Fyber adapter). Check this again before adding Chartboost back with a newer SDK.
+
 If another extension in your project brings one of the same SDKs (for example Google Mobile Ads) with CocoaPods, the engine fails to link with duplicate symbols: both extensions must use Swift Package Manager, with compatible versions.
 
 ### Updating the iOS SDK

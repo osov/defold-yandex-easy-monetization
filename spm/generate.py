@@ -29,7 +29,10 @@ MANIFEST_URL = "https://raw.githubusercontent.com/yandexmobile/yandex-ads-sdk-me
 PRODUCTS = [
     "AppLovinYandexMobileAdsAdapters",
     "BigoADSYandexMobileAdsAdapters",
-    "ChartboostYandexMobileAdsAdapters",
+    # Chartboost is left out: together with DigitalTurbine (also brought by the Extras through
+    # the LevelPlay Fyber adapter) the application crashes at startup in Swift Concurrency
+    # (swift_task_dealloc) with SDK 8.8.0.
+    # "ChartboostYandexMobileAdsAdapters",
     "DigitalTurbineYandexMobileAdsAdapters",
     "GoogleYandexMobileAdsAdapters",
     "InMobiYandexMobileAdsAdapters",
